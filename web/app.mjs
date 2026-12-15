@@ -298,7 +298,8 @@ function updateHostedFeed() {
   const example=exampleView();
   const shown=example?null:view==='agent'?agSelection():view==='reports'?history[reportIndex]??current:current;
   const live=shown?.source==='live';
-  const stale=live && (shown.stale || Date.now()-shown.at > 15*60000);
+  const refreshAt=live ? shown.at + 15*60000 : null;
+  const stale=live && (shown.stale || Date.now() >= refreshAt);
   const earlier=shown && shown!==current;
   const label=example?'Simulation':live?stale?'Older snapshot':'Live snapshot':'Sample data';
   $('#source').innerHTML=`<i class="dot ${live&&!stale?'live':'sample'}"></i>${label} ${icon('chevron',14)}`;
@@ -317,7 +318,9 @@ function updateHostedFeed() {
     : '<a href="https://www.coingecko.com/en/api" target="_blank" rel="noreferrer">Data by CoinGecko API ↗</a>';
   else $('#hosted-label').textContent='Fictional pools';
   $('#hosted-note').textContent=inFlight?'Loading the latest live snapshot…':live
-    ? stale?'This reading may be out of date. Check for a newer snapshot.':'Shared read-only feed. New readings available at most every 15 minutes.'
+    ? earlier?'Earlier reading. Refresh to return to the latest snapshot.':
+      stale?'This reading may be out of date. Check for a newer snapshot.':
+      'Read-only · '+(shown.slot!=null?'Finalized slot '+shown.slot:'Solana slot unavailable')+' · Refresh after '+formatTime(refreshAt,true)+' local time.'
     : view==='watchlist'?'Stars are saved only in this browser.':view==='agent'?'Select an alert to compare its readings.':
       shown.incidents.length?'Open Agent to inspect the simulated alerts.':'Advance the sample to explore a liquidity change.';
   toggle.hidden=!configured && !statusFailed;
@@ -464,7 +467,7 @@ function showPanel(p, node) {
     <div class="summary"><div><small>Liquidity</small><b>${usd(p.liquidity)}</b></div>
     <div><small>24h volume</small><b>${usd(p.volume)}</b></div><div><small>24h trades</small><b>${
       p.buys==null||p.sells==null?'—':(p.buys+p.sells).toLocaleString('en-US')}</b></div></div>
-    ${p.signal.code?`<a class="jump" href="#reports">${esc(current.incidents.find(i=>i.id===p.id)?.heading)} · View brief ${icon('right',14)}</a>`:''}
+    ${p.signal.code?`<a class="jump" ${hosted?`href="#agent" data-open-agent="${esc(p.id)}"`:'href="#reports"'}>${esc(current.incidents.find(i=>i.id===p.id)?.heading)} · View brief ${icon('right',14)}</a>`:''}
     ${poolVenueNote(current,p)}
     <div class="checks-head"><h3>${icon('shield',18)}Scout checks</h3>
       <button class="plain evidence" data-evidence="${p.id}">View details ${icon('right',14)}</button></div>
@@ -666,8 +669,8 @@ function sourceDialog(preselect=false) {
 function how() {
   if (hosted) {
     dialog('help','How Scout works',`<p class="muted">Scout checks Solana pool activity without a wallet or trade permissions.</p>
-      <h3>Follow a simulated incident</h3><p class="muted">Open Agent to explore the decline in ORBIT liquidity. Walkthrough follows one fictional pool from discovery to a brief. Replay shows how a sale and a fee affect the balance.</p>
-      <h3>Check the market</h3><p class="muted">Live snapshots compare market quotes with finalized Solana readings where supported. Snapshot times may differ. Open the pool links to inspect transactions independently.</p>
+      <h3>Follow a simulated incident</h3><p class="muted">In Scanner, switch from live to sample data. Open Agent to inspect the simulated ORBIT decline. Walkthrough follows a fictional pool from discovery to a brief. Replay shows how a sale and a fee affect the balance.</p>
+      <h3>Check the market</h3><p class="muted">Select a pool in Scanner. For an alert, choose View brief to see that pool in Agent and export its evidence. Market quotes and finalized Solana readings can differ in time. Use the source links to check transactions.</p>
       <h3>Compare like for like</h3><p class="muted">Keep this tab open, refresh after 15 minutes and compare Reports. A pool must reappear with the same address, both mints and the same rules. Missing from the latest feed does not mean closed. Stars filter this feed in your browser.</p>
       <p class="small">The model uses synthetic examples to prioritize checks. An alert alone cannot establish a cause or prove a pool is safe. An asterisk indicates partial totals.</p>
       <div class="dialog-actions"><button data-close class="primary">Got it</button></div>`);
@@ -828,8 +831,11 @@ function choosePool(id) {
 }
 
 document.addEventListener('click',async e=>{
-  if (e.target.closest('[data-open-agent]')) {
-    agentIndex=activeCheck()?history.indexOf(activeCheck()):0;chosenIncident='';
+  const agentLink=e.target.closest('[data-open-agent]');
+  if (agentLink) {
+    agentIndex=activeCheck()?history.indexOf(activeCheck()):0;
+    // The scanner links to one pool. The general agent shortcut opens the priority case.
+    chosenIncident=agentLink.dataset.openAgent || '';
     if (view==='agent') render();
   }
   const b=e.target.closest('button');
