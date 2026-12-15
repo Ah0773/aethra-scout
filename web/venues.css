@@ -1,0 +1,32 @@
+/* Pool-level USD values, grouped by exact mint. */
+.vn-panel{min-width:0;overflow-wrap:anywhere}
+.vn-panel>summary :is(svg,span){color:var(--blue)}
+.vn-panel>p{margin:12px 0 8px;font-size:12px}
+.vn-panel .vn-group{padding:14px 0 4px;border-top:1px solid var(--border)}
+.vn-panel .vn-group+.vn-group{margin-top:12px}
+.vn-panel .vn-title,.vn-panel .vn-totals{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 10px;line-height:1.5}
+.vn-panel .vn-title>b{font-size:16px;letter-spacing:-.02em}
+.vn-panel .vn-title>span,.vn-panel .vn-label{font-size:12px;color:var(--sub)}
+.vn-panel .vn-title>strong{margin-left:auto;font-size:13px;font-weight:540;color:#d4e5ff}
+.vn-panel .vn-id{display:flex;align-items:center;flex-wrap:wrap;gap:2px 8px;min-width:0;color:var(--sub);font-size:12px;line-height:1.6;margin-top:6px}
+.vn-panel .vn-id code{max-width:100%;min-width:0;font:11.5px/1.6 var(--mono);color:var(--muted);margin:0;white-space:normal;overflow-wrap:anywhere}
+.vn-panel .vn-id button{width:24px;height:24px;padding:0;color:var(--green);flex:none}
+.vn-panel .vn-id a:hover,.vn-note a:hover{text-decoration:underline}
+.vn-panel .vn-venues{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px;margin-top:10px}
+.vn-panel .vn-row{min-width:0;background:#0b131d;border:1px solid var(--border);border-radius:9px;padding:13px 15px}
+.vn-panel .vn-row .vn-id{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 4px}
+.vn-panel .vn-row .vn-id code{grid-column:1/-1;grid-row:2}
+.vn-panel .vn-totals{justify-content:space-between;font-size:13px}
+.vn-panel .vn-totals strong{font-size:16px;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+.vn-panel .vn-zero{color:var(--amber)}
+.vn-panel .vn-absent{color:var(--sub);font-weight:450}
+.vn-panel .vn-bar{height:4px;border-radius:4px;background:#253041;margin:9px 0;overflow:hidden}
+.vn-panel .vn-bar i{display:block;height:100%;border-radius:4px;background:var(--blue)}
+.vn-note{margin:12px 0;display:grid;gap:4px;padding:10px 12px;background:#101c2a;border-left:2px solid var(--blue);border-radius:0 6px 6px 0;line-height:1.5;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.vn-note b{color:#d4e5ff}
+@media(max-width:640px){
+  .vn-panel .vn-title>strong{margin:0;width:100%}
+  .vn-panel .vn-group>.vn-id{display:grid;grid-template-columns:minmax(0,1fr) auto}
+  .vn-panel .vn-group>.vn-id code{grid-column:1/-1;grid-row:2}
+  .vn-panel .vn-row{padding:10px}
+}

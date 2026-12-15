@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0b1017">
+<link rel="icon" href="/scout.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/agent.css">
+<link rel="stylesheet" href="/replay.css">
+<link rel="stylesheet" href="/venues.css">
+<link rel="stylesheet" href="/brief.css">
+<link rel="stylesheet" href="/investigation.css">
+<title>Aethra Scout · Solana market integrity</title>
+</head>
+<body>
+<header class="site-header"><div class="wrap nav-wrap">
+  <a href="#scanner" class="logo"><img src="scout.svg" alt="">Aethra <b>Scout</b><em>V4.2</em></a>
+  <nav aria-label="Main">
+    <a href="#agent" data-view="agent"><i data-icon="shield"></i>Agent<span id="agent-count"></span></a>
+    <a href="#scanner" data-view="scanner"><i data-icon="radar"></i>Scanner</a>
+    <a href="#watchlist" data-view="watchlist"><i data-icon="star"></i>Watchlist<span id="watch-count"></span></a>
+    <a href="#reports" data-view="reports"><i data-icon="file"></i>Reports</a>
+    <a href="#replay" data-view="replay"><i data-icon="replay"></i>Replay</a>
+    <a href="#walkthrough" data-view="walkthrough"><i data-icon="play"></i>Walkthrough</a>
+  </nav>
+  <div class="nav-right">
+    <button id="source" class="source" aria-haspopup="dialog">Sample data</button>
+    <button id="help" class="square" aria-label="How Scout works" title="How Scout works"><i data-icon="help"></i></button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div><div class="line"><h1 id="heading">Pool scanner</h1><span id="network"></span></div>
+      <p id="stamp" class="sub"></p></div>
+    <div class="actions">
+      <button id="rules"><i data-icon="sliders"></i>Scan rules</button>
+      <button class="primary" id="scan"><i data-icon="refresh"></i>Run scan</button>
+    </div>
+  </div>
+  <div id="hosted-feed" hidden>
+    <div><strong id="hosted-label"></strong><span id="hosted-note"></span></div>
+    <button id="hosted-switch" type="button" hidden></button>
+  </div>
+  <div id="notices" role="status"></div>
+  <section id="agent" hidden></section>
+  <section id="walkthrough" hidden></section>
+  <section id="replay" hidden></section>
+  <section id="agent-rail" hidden aria-live="polite"></section>
+  <section id="stats" aria-label="Scan overview"></section>
+  <div id="workspace">
+    <section class="panel feed" aria-label="Pool list">
+      <div class="toolbar">
+        <label class="search"><i data-icon="search"></i><input type="search" id="search" aria-label="Search loaded pools by symbol, pool or mint" placeholder="Search pools or mint address" maxlength="100" autocomplete="off" spellcheck="false"><kbd>/</kbd></label>
+        <label class="select"><select id="dex" aria-label="Exchange"><option value="">All DEXs</option></select><i data-icon="chevron"></i></label>
+        <label class="select"><select id="status" aria-label="Status">
+          <option value="">All statuses</option><option value="flag">Flagged</option><option value="review">Review</option>
+          <option value="ok">No flags</option><option value="missing">Incomplete</option>
+        </select><i data-icon="chevron"></i></label>
+      </div>
+      <div id="table"></div><div id="pages" class="pages"></div>
+    </section>
+    <aside id="rail" class="panel" aria-label="Selected pool"></aside>
+  </div>
+  <section id="reports" hidden></section>
+  <footer>
+    <span id="attribution"></span>
+    <span class="foot-note"><i data-icon="info"></i>Pool checks cover limited signals. They cannot establish safety.</span>
+  </footer>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<div id="toast" role="status"></div>
+<noscript>Enable JavaScript to use Scout.</noscript>
+<script type="module" src="/app.mjs"></script>
+</body></html>
